@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Created-By: Maven JAR Plugin 3.3.0
+Build-Jdk-Spec: 17
+Implementation-Version: git:Travertine-Bootstrap:1.19-R0.1-SNAPSHOT:3b07
+ a4b:unknown
+Main-Class: net.md_5.bungee.Bootstrap
+Multi-Release: true
+Specification-Version: 20240309
+

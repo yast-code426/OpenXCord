@@ -1,0 +1,49 @@
+{
+    "_comment": "OpenXCord Pterodactyl egg - free, open source, no license key",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-08",
+    "name": "OpenXCord",
+    "author": "Duotage",
+    "description": "Open-source, free BungeeCord/Waterfall-compatible proxy fork. No license key required. Dev Duotage ♡",
+    "features": [
+        "eula",
+        "java_version",
+        "pid_limit"
+    ],
+    "docker_images": {
+        "Java 21": "ghcr.io/pterodactyl/yolks:java_21"
+    },
+    "file_denylist": [],
+    "startup": "java -Xms256M -Xmx{{SERVER_MEMORY}}M -XX:+UseG1GC -Dterminal.jline=false -Dterminal.ansi=true -jar {{SERVER_JARFILE}}",
+    "config": {
+        "files": "{\"config.yml\": {\"parser\": \"yaml\", \"find\": {\"listeners[0].host\": \"0.0.0.0:{{server.build.default.port}}\", \"servers.*.address\": {\"127.0.0.1\": \"{{config.docker.interface}}\", \"localhost\": \"{{config.docker.interface}}\"}}}}",
+        "startup": "{\"done\": \"Listening on \"}",
+        "logs": "{}",
+        "stop": "end"
+    },
+    "variables": [
+        {
+            "name": "Server Memory",
+            "description": "Amount of memory allocated to the server.",
+            "env_variable": "SERVER_MEMORY",
+            "default_value": "512",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|numeric|between:128,8192",
+            "field_type": "range"
+        },
+        {
+            "name": "Server Jar File",
+            "description": "Name of the jar file to use when running OpenXCord.",
+            "env_variable": "SERVER_JARFILE",
+            "default_value": "OpenXCord.jar",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string",
+            "field_type": "text"
+        }
+    ]
+}

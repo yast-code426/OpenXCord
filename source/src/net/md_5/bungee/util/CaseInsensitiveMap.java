@@ -1,0 +1,20 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package net.md_5.bungee.util;
+
+import gnu.trove.map.hash.TCustomHashMap;
+import java.util.Map;
+import net.md_5.bungee.util.CaseInsensitiveHashingStrategy;
+
+public class CaseInsensitiveMap<V>
+extends TCustomHashMap<String, V> {
+    public CaseInsensitiveMap() {
+        super(CaseInsensitiveHashingStrategy.INSTANCE);
+    }
+
+    public CaseInsensitiveMap(Map<? extends String, ? extends V> map) {
+        super(CaseInsensitiveHashingStrategy.INSTANCE, map);
+    }
+}
+
