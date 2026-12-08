@@ -1,0 +1,2 @@
+# OpenXCord
+由商业我的世界服务端XCord经过破解后的产物,顺带移除了密钥效验,适配了最新的Minecraft版本
