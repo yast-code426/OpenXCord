@@ -1,8 +1,12 @@
 # OpenXCord
 
+![OpenXCord Logo](docs/openxcord-logo.png)
+
 **Free & open-source BungeeCord / Waterfall-compatible proxy fork. No license key, no commercial gate, no paid features.**
 
 Maintained by **Dev Duotage ♡**
+
+上游原仓库：https://github.com/Dhruv-2103/XCord
 
 ---
 
@@ -38,6 +42,43 @@ OpenXCord 是在 BungeeCord / Waterfall / Travertine 代理端基础上，整合
 4. 首次启动生成 `config.yml` 及 OpenXCord 配置段；**不需要也不要填写 license-key**，该字段已被忽略。
 
 后端接 Spigot / Paper / Velocity 后端服务，配置方式与 BungeeCord / Waterfall 一致。
+
+
+## 上游 XCord 原始介绍（摘自原仓库 README）
+
+> 以下内容来自上游 XCord 仓库 README：https://github.com/Dhruv-2103/XCord ，用于说明本分支继承的防护与优化模块背景；其中协议、更新频率等表述以上游发布时期为准，OpenXCord 当前实际协议支持范围以上文「⚠️ 版本与协议支持」为准。
+
+XCord is an advanced Bungeecord fork designed for high performance, low CPU usage, and packed with a powerful anti-exploit/anti-bot solution, making it a top choice for server administrators seeking enhanced network security and performance.
+
+### Features
+
+- **High Performance**: Various optimizations, native packet compression, and encryption ensure decreased CPU usage and latency.
+- **Anti-Bot Protection**: Built-in powerful anti-bot system with multiple checks to prevent bot attacks while maintaining server performance.
+- **Anti-Exploit**: Blocks known and unknown Bungeecord and Spigot exploits, providing a secure gaming environment.
+- **Configuration Flexibility**: Over 200+ configurable options for fine-tuning to suit your server's needs.
+- **Native Network Stability**: Packet batching system and optimized network thread handling increase network stability and decrease native load.
+- **Anti-VPN System**: Built-in anti-VPN solution with multiple API options to combat hackers and bots effectively.
+- **Performance Monitoring**: Includes commands for testing compression, memory usage, and managing VPNs for better server management.
+
+### Anti-Bot Protection
+
+Includes various checks such as connection speed, login speed, chat-check, DNS-check, and more to detect and prevent bot attacks swiftly and efficiently.
+
+### Spigot Anti-Exploit
+
+Built-in anti-exploit module ensures that your Spigot instances are protected against known and potential exploits, contributing to a secure gaming environment.
+
+### Bungeecord Anti-Exploit
+
+Addresses vulnerabilities in Bungeecord, Netty, and Buffer, safeguarding your network against exploitation and swiftly migrating any attacks.
+
+### Optimization
+
+Highly optimized to squeeze out maximum performance from Bungeecord, offering several optimizations from compression to DNS resolution, while maintaining compatibility with various plugins.
+
+### Kernel Level Country Blocking
+
+Includes a country blocker that drops connections from potentially harmful hosts at the kernel level, providing an additional layer of defense against DoS attacks.
 
 ## 发布内容
 
