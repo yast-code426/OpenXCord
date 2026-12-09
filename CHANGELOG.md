@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] — 2026-12-09
+
+### Added
+- README 新增「指令（Commands）」一节，列出保留自 XCord 的管理与诊断指令及参数。
+
+### Verified
+- 对照反编译源码确认下列指令已在代理端注册，本次未改动其逻辑：`/xcord reload`、`/xcord clearblacklist`、`/xcord clearwhitelist`、`/xcord whitelist`、`/xcord testcompression <time> [minSize]`、`/timedelayedevents`、`/testmemory`、`/xvpn whitelist|listwhitelisted|unwhitelist|clearcache`。
+
+### Changed
+- 仅文档与更新日志变更；二进制、配置默认值和协议支持范围无变化。
+
 ## 1.0.0-openxcord — 2026-12-08
 
 ### Changed

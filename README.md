@@ -23,6 +23,23 @@ OpenXCord 是在 BungeeCord / Waterfall / Travertine 代理端基础上，整合
 - ⚡ 性能：原生 packet 压缩、批量发包、优化网络线程占用
 - 🧩 对外 API：`me.minebuilders.xcordapi` 提供白名单、黑名单 Adapter、反机器人开关、重载事件、Discord Webhook 等扩展点
 
+## 指令（Commands）
+
+以下指令为 OpenXCord 保留自 XCord 的管理与诊断指令，已对照反编译源码确认在代理端注册：
+
+| Command | Description |
+|---|---|
+| `/xcord reload` | Reloads the configuration. |
+| `/xcord clearblacklist` | Manually resets the blacklist. |
+| `/xcord clearwhitelist` | Manually resets the whitelist. |
+| `/xcord whitelist` | Manually whitelists a specified user. |
+| `/xcord testcompression <time> [minSize]` | Tests all compression levels so you can find the best performance/size ratio for your server in seconds. |
+| `/timedelayedevents` | Outprints the time plugins take to process events. Very useful for figuring out what's bogging down your initial logins and proxy. Similar to `/timings` on Spigot, but no web-gui (Yet). |
+| `/testmemory` | Prints details about memory usage and garbage collection events. Useful for figuring out lag caused by memory consumption or leak issues. |
+| `/xvpn` | Command tree for managing VPNs: `/xvpn whitelist <IP/player>` add to anti-VPN/proxy whitelist, `/xvpn unwhitelist <IP/player>` remove from it, `/xvpn listwhitelisted` list whitelisted IPv4 addresses, `/xvpn clearcache` flush the anti-proxy/VPN cache. |
+
+权限节点：`xcord.command.base`、`xcord.command.reload`、`xcord.command.vpn`；`/testmemory` 与 `/timedelayedevents` 复用代理端重载类权限。
+
 ## ⚠️ 版本与协议支持（务必先读）
 
 本分支继承自 Travertine 1.19 线，**内置协议支持 Minecraft 1.7.x – 1.20.x（最高协议号 766，MC 1.20.5）**。
