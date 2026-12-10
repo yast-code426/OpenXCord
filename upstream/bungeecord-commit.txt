@@ -1,0 +1,26 @@
+OpenXCord 26.4 proxy baseline
+==============================
+
+Upstream repository: https://github.com/SpigotMC/BungeeCord
+Upstream commit:     004b62bbc6f856a4aed2dee58d4a362f3f830880
+Commit date:         2026-12-09 03:05:00 +1100
+Commit subject:      Minecraft 26.4 support
+
+Protocol constant
+-----------------
+
+Minecraft 26.4: protocol version 778
+  ProtocolConstants.MINECRAFT_26_4 = 778
+
+OpenXCord build changes
+-----------------------
+
+- Proxy logger identity, proxy display name, and built-in status/reload command text use the OpenXCord brand.
+- The XCord-compatible API, events, whitelist managers, and command surface in `xcord-compat/` are compiled into the proxy module.
+- Upstream protocol/packet implementation, Java package names for maintained proxy internals, and upstream license are retained unchanged.
+- Build environment: JDK 17.0.21.1, Maven 3.9.9. Release packaging used `-DskipTests`; Checkstyle is skipped for the OpenXCord compatibility sources because they are new clean-room files and the upstream Checkstyle gate is not part of the runtime artifact.
+
+Legacy XCord status
+-------------------
+
+The files under `source/` are the previous XCord decompiled reference and historical ASM patch notes. Those anti-bot, anti-proxy, anti-VPN, native-compression, database, and webhook classes target the older 1.20.5-era proxy internals. They are retained for provenance and source review but are not compiled into this 26.4 OpenXCord jar.

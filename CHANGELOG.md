@@ -1,29 +1,43 @@
 # Changelog
 
-## [Unreleased] — 2026-12-09
+## 1.1.0-openxcord-26.4 — 2026-12-10
 
 ### Added
-- README 新增「指令（Commands）」一节，列出保留自 XCord 的管理与诊断指令及参数。
-
-### Verified
-- 对照反编译源码确认下列指令已在代理端注册，本次未改动其逻辑：`/xcord reload`、`/xcord clearblacklist`、`/xcord clearwhitelist`、`/xcord whitelist`、`/xcord testcompression <time> [minSize]`、`/timedelayedevents`、`/testmemory`、`/xvpn whitelist|listwhitelisted|unwhitelist|clearcache`。
+- Clean-room XCord-compatibility layer for Minecraft 26.4 / protocol 778.
+- `XCordAPI`, bypass-filter and blacklist-adapter facades, whitelist/blacklist manager, and proxy/VPN whitelist manager.
+- XCord-compatible events: reload, anti-bot toggle, and whitelist request.
+- Legacy command surface: `/xcord reload|clearblacklist|clearwhitelist|whitelist|testcompression|testmemory|timedelayedevents|antibot`, `/xvpn whitelist|unwhitelist|list|clearcache`, `/testmemory`, and `/timedelayedevents`.
+- Compatibility-layer sources under `xcord-compat/` and upstream baseline attribution under `upstream/`.
 
 ### Changed
-- 仅文档与更新日志变更；二进制、配置默认值和协议支持范围无变化。
+- The 26.4 network stack uses the maintained upstream proxy baseline commit `004b62bbc6f856a4aed2dee58d4a362f3f830880` (`Minecraft 26.4 support`), protocol `778`.
+- Proxy logger identity, display name, and status/reload command text use the OpenXCord brand.
+- README and PATCHES now distinguish compiled compatibility-layer code from legacy decompiled reference material.
+
+### Removed
+- The previous v2.0.0 26.4 Release and Git tag were removed from GitHub; the old plain-rebuild commit was removed from this local history before the clean compatibility-layer commit.
+- License-key validation, commercial/trial messaging, and external validation dependencies remain absent.
+
+### Verified
+- Built with JDK 17.0.21.1 and Maven 3.9.9 using `mvn -B -DskipTests -Dcheckstyle.skip=true package`.
+- Smoke test under JDK 17: jar extracts modules, initializes the OpenXCord proxy, loads upstream modules, and reaches listener startup.
+- `ProtocolConstants.MINECRAFT_26_4 = 778` is present in the built protocol library.
+
+### Not ported
+- Legacy GeoIP/ASN anti-VPN detection, obfuscated anti-bot heuristics, native XCord compression/cipher databases, delayed-event profiler internals, and Discord webhook backend are not compiled into this jar. Unsupported legacy areas are exposed as explicit stubs or status messages.
 
 ## 1.0.0-openxcord — 2026-12-08
 
 ### Changed
-- 品牌更名：XCord → **OpenXCord**，署名 **Dev Duotage ♡**
-- F3 显示名默认值改为 OpenXCord
-- 日志前缀、User-Agent、启动信息统一更名
+- Brand renamed: XCord → **OpenXCord**, signed **Dev Duotage ♡**.
+- F3 display name, log prefix, User-Agent, and startup messages were renamed.
 
 ### Removed
-- 启动 license 远程校验与 `System.exit(0)` 退出闸门：无密钥也能启动运行
-- 商业化引导文案（mc-market、Discord 授权、trial-mode 警告）
-- 对原商业服务端 `xcord.minebuilders.org:2052` 的依赖（地址指向本地，失败走容错）
-- Pterodactyl egg 中的 License Key 变量与外部下载链接变量
+- Startup license remote validation and `System.exit(0)` exit gate: the proxy starts without a key.
+- Commercial guidance, mc-market/Discord authorization, and trial-mode warnings.
+- Dependency on the original commercial `xcord.minebuilders.org:2052` service.
+- Pterodactyl egg license-key and external download variables.
 
 ### Kept
-- BungeeCord / Waterfall / Travertine 兼容层与防护模块原逻辑
-- 协议支持 1.7.x – 1.20.x（protocol 766）；1.21+ 协议未在本版本移植
+- Legacy BungeeCord/Waterfall/Travertine compatibility layer and protection-module logic were preserved as archived reference under `source/`.
+- This historical build targets protocol 766 / 1.20.5-era material; 1.21+ and 26.4 protocol support are not present in the original archived jar.

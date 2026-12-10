@@ -1,29 +1,52 @@
-# OpenXCord 补丁清单（相对原始 XCord.jar）
+# OpenXCord patch and compatibility notes
 
-发布 jar 在原始二进制上用 ASM 做了以下最小改动；源码树 `source/src/` 中对应文件已同步标注。
+## 26.4 clean-room compatibility build (2026-12-10)
 
-## 1. 移除密钥校验闸门
-- `g`（原 license 校验调度类）构造方法中，`java/lang/System.exit(I)V` 调用被替换为 `pop`（空操作），无效/未授权响应不再终止代理进程。
-- 不再根据远程校验结果进入 trial / 退出分支；校验异常路径与正常路径等价，代理始终继续启动。
-- 配置项 `license-key` 默认值置空；该字段保留仅为兼容旧配置，运行时不再参与任何拦截。
+The 26.4 `server/OpenXCord.jar` is not produced by patching the old XCord binary. It is built from the maintained upstream proxy source at commit `004b62bbc6f856a4aed2dee58d4a362f3f830880`, with the OpenXCord compatibility layer from `xcord-compat/` compiled into the proxy module.
 
-## 2. 远程地址本地化
-- 校验接口与全局黑名单 / DoS 黑名单下载地址中的主机 `xcord.minebuilders.org` 改为 `127.0.0.1`，不再连接原商业服务端；连接失败走原有容错分支，不影响代理启动。
+### Compiled compatibility changes
 
-## 3. 文案与品牌
-| 原始 | 改动后 |
+- Proxy logger name, proxy display name, and built-in status/reload text use OpenXCord branding.
+- `XCordAPI`, `Adapter`, `BypassFilter`, whitelist/blacklist manager, proxy/VPN whitelist manager, and XCord events are compiled into the proxy jar.
+- Legacy `/xcord`, `/xvpn`, `/testmemory`, and `/timedelayedevents` command surfaces are registered by the compatibility layer.
+- Blacklist adapter callbacks and bypass filters are retained as in-memory plugin-facing hooks.
+
+### Not compiled from legacy XCord
+
+- Obfuscated anti-bot heuristics and attack counters.
+- GeoIP/ASN proxy/VPN detection and IP database backend.
+- Native XCord compression/cipher shared objects and installer.
+- Delayed-event timing profiler internals.
+- Legacy Discord webhook sender and serialized database files.
+
+These remain archived under `source/` only as decompiled reference and historical patch evidence.
+
+## Historical ASM changes on the old 1.20.5-era XCord.jar
+
+The following notes describe the old binary cleanup preserved from the first OpenXCord release. They do not apply to the 26.4 clean-room jar.
+
+### 1. License validation gate removed
+
+- The original license validation scheduler's `System.exit(I)` path was neutralized so invalid/unauthorized responses no longer terminate the proxy.
+- Trial/exit branches are no longer triggered by remote validation results.
+- The retained `license-key` configuration field is compatibility-only and does not gate startup.
+
+### 2. Remote commercial address localized
+
+- The validation and blacklist download host `xcord.minebuilders.org` was changed to `127.0.0.1`; connection failure follows the existing fault-tolerant path and does not block startup.
+
+### 3. Brand and messaging
+
+| Original | OpenXCord cleanup |
 |---|---|
-| `XCord`（F3 显示名默认值） | `OpenXCord` |
-| `XCord is running license validation...` | `OpenXCord is starting - free and open source, no license key required.` |
-| trial-mode / mc-market / Discord 授权警告 | `OpenXCord: free and open source. Dev Duotage ♡` |
-| `XCord has been successfully validated...` | `OpenXCord has started. Dev Duotage ♡` |
-| 校验失败容错提示 | `OpenXCord: license validation disabled.` |
-| 401 授权错误提示（全局黑名单 / DoS 黑名单） | `OpenXCord: this feature runs without a license.` |
-| `license-key` 配置注释 | `OpenXCord: free and open source; no license key required.` |
-| User-Agent `XCord-Client` / `XCord-Blacklist-Fetcher` | `OpenXCord-Client` / `OpenXCord-Fetcher` |
-| 日志前缀 `[XCord]` | `[OpenXCord]` |
+| `XCord` F3/default display name | `OpenXCord` |
+| License validation startup message | Free/open-source startup message; no key required |
+| Trial-mode, mc-market, Discord authorization warnings | Removed or replaced with free/open-source notice |
+| Original commercial service dependency | Removed from the startup path |
+| User-Agent `XCord-Client` / `XCord-Blacklist-Fetcher` | `OpenXCord-Client` / `OpenXCord-Fetcher` in archived reference material |
+| Log prefix `[XCord]` | `[OpenXCord]` in archived reference material |
 
-## 4. 未改动
-- 反机器人、反代理、反 VPN、IPSet 集成、原生压缩、黑名单/白名单等防护模块逻辑保持原样。
-- 包名 `me.minebuilders.xcordapi`、类名 `XCordNativeZLib` 等内部标识未改，避免反射与 JNI 查找失效。
-- 协议常量与 packet 处理未改动（见 README “版本与协议支持”）。
+### 4. Unchanged in archived reference
+
+- Legacy package names such as `me.minebuilders.xcordapi` and internal reflection/JNI identifiers were retained in the old decompiled tree to avoid breaking archived references.
+- Old protocol constants and packet handling were not changed; the archived old jar targets protocol 766 and must not be treated as 26.4-compatible.
