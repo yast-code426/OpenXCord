@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.2.1-openxcord-26.4 — 2026-12-11
+
+### Fixed
+- Tolerate YAML configuration values that hosting panels or eggs write as quoted strings. Boolean settings now accept `true/false`, `yes/no`, `on/off`, and `1/0`; integer settings accept trimmed numeric strings.
+- Avoid the startup `ClassCastException: String cannot be cast to Boolean` caused by quoted proxy, listener, or server boolean fields.
+
+### Verified
+- Rebuilt with JDK 17.0.21.1 and Maven 3.9.9 using `mvn -B -DskipTests -Dcheckstyle.skip=true package`.
+- Smoke test with quoted booleans and integers in `config.yml` reaches proxy listener startup without a configuration cast exception.
+
 ## 1.2.0-openxcord-26.4 — 2026-12-11
 
 ### Added

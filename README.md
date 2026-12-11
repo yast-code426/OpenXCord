@@ -102,6 +102,8 @@ This layer protects proxy login, spam, IP multi-open, local blacklists, and conf
 
 Back-end server configuration follows the maintained BungeeCord-compatible proxy configuration format.
 
+OpenXCord 1.2.1 tolerates booleans and integers written with quotes by some hosting panels or eggs, for example `online_mode: "false"`. The recommended `config.yml` still uses plain YAML values such as `online_mode: false`; quoted strings are accepted only as a compatibility fallback.
+
 ## Build and verification
 
 Release build used:
@@ -116,7 +118,7 @@ Release build used:
   mvn -B -DskipTests -Dcheckstyle.skip=true package
   ```
 
-Smoke verification: the jar extracts bundled modules, registers the security listener, writes the default security configuration, loads upstream modules, and reaches listener startup under JDK 17. Upstream unit tests were not run during this release packaging.
+Smoke verification: the jar extracts bundled modules, registers the security listener, writes the default security configuration, loads upstream modules, and reaches listener startup under JDK 17. The 1.2.1 smoke test also uses quoted boolean and integer config values to verify the configuration cast fix. Upstream unit tests were not run during this release packaging.
 
 ## Release contents
 

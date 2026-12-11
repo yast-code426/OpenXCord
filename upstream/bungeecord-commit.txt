@@ -18,6 +18,7 @@ OpenXCord build changes
 - Proxy logger identity, proxy display name, and built-in status/reload command text use the OpenXCord brand.
 - The XCord-compatible API, events, whitelist managers, security manager/listener, and command surface in `xcord-compat/` are compiled into the proxy module.
 - The security layer writes and reloads `openxcord-security.properties`; it covers proxy-side login rate limits, IP/CIDR blocks, local name/UUID blacklists, max accounts-per-IP, allowlist exemptions, and flood cancellation.
+- YAML configuration parsing tolerates quoted boolean and integer values from hosting panels or eggs, preventing startup `String`-to-`Boolean` cast failures.
 - Upstream protocol/packet implementation, Java package names for maintained proxy internals, and upstream license are retained unchanged.
 - Build environment: JDK 17.0.21.1, Maven 3.9.9. Release packaging used `-DskipTests`; Checkstyle is skipped for the OpenXCord compatibility sources because they are new clean-room files and the upstream Checkstyle gate is not part of the runtime artifact.
 

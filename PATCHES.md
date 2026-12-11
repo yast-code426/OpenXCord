@@ -10,6 +10,7 @@ The 26.4 `server/OpenXCord.jar` is not produced by patching the old XCord binary
 - `XCordAPI`, `Adapter`, `BypassFilter`, whitelist/blacklist manager, proxy/VPN whitelist manager, and XCord events are compiled into the proxy jar.
 - Legacy `/xcord`, `/xvpn`, `/testmemory`, and `/timedelayedevents` command surfaces are registered by the compatibility layer.
 - Security manager/listener enforce proxy-side login rate limits, temporary IP blocks, configured IP/CIDR proxy blocks, local name/UUID blacklists, max accounts-per-IP, allowlist exemptions, and chat/command flood cancellation.
+- Configuration parsing accepts quoted boolean and integer values emitted by some hosting panels or eggs; this prevents a `String`-to-`Boolean` startup cast exception.
 - Blacklist adapter callbacks and bypass filters are retained as in-memory plugin-facing hooks.
 
 ### Not compiled from legacy XCord
