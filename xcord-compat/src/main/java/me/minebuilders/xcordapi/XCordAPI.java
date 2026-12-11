@@ -3,6 +3,7 @@ package me.minebuilders.xcordapi;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import me.minebuilders.xcordapi.security.XCordSecurityManager;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 
 /**
@@ -15,6 +16,7 @@ public final class XCordAPI
     private static final List<Adapter<List<String>>> BLACKLIST_ADAPTERS = Collections.synchronizedList(new ArrayList<>());
     private static final XCordWhitelistManager WHITELIST_MANAGER = new XCordWhitelistManager();
     private static final XCordProxyWhitelistManager PROXY_WHITELIST_MANAGER = new XCordProxyWhitelistManager();
+    private static final XCordSecurityManager SECURITY_MANAGER = new XCordSecurityManager();
     private static volatile boolean antiBotEnabled = true;
 
     private XCordAPI()
@@ -73,6 +75,11 @@ public final class XCordAPI
     public static XCordProxyWhitelistManager getProxyWhitelistManager()
     {
         return PROXY_WHITELIST_MANAGER;
+    }
+
+    public static XCordSecurityManager getSecurityManager()
+    {
+        return SECURITY_MANAGER;
     }
 
     public static boolean isAntiBotEnabled()

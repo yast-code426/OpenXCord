@@ -62,6 +62,9 @@ public class CommandXCord extends Command
             case "antibot":
                 toggleAntiBot(sender, args);
                 break;
+            case "security":
+                security(sender, args);
+                break;
             default:
                 sendHelp(sender);
                 break;
@@ -71,6 +74,7 @@ public class CommandXCord extends Command
     private void reload(CommandSender sender)
     {
         BungeeCord.getInstance().startListeners();
+        XCordAPI.getSecurityManager().reload();
         BungeeCord.getInstance().getPluginManager().callEvent(new ProxyReloadEvent(sender));
         BungeeCord.getInstance().getPluginManager().callEvent(new XCordReloadEvent(sender));
         sender.sendMessage(ChatColor.GREEN + "OpenXCord / XCord-compatible state reloaded.");
@@ -199,6 +203,17 @@ public class CommandXCord extends Command
         sender.sendMessage(ChatColor.GREEN + "Compression test: " + rounds + " rounds, ratio " + String.format("%.2f", ratio) + ", JDK zlib only; legacy native XCord compression is not bundled.");
     }
 
+    private void security(CommandSender sender, String[] args)
+    {
+        if (args.length >= 2 && "reload".equalsIgnoreCase( args[1] ))
+        {
+            XCordAPI.getSecurityManager().reload();
+            sender.sendMessage(ChatColor.GREEN + "OpenXCord security configuration reloaded.");
+            return;
+        }
+        sender.sendMessage(ChatColor.BLUE + XCordAPI.getSecurityManager().status());
+    }
+
     private void sendHelp(CommandSender sender)
     {
         sender.sendMessage(ChatColor.BLUE + "OpenXCord XCord-compatible commands:");
@@ -209,6 +224,7 @@ public class CommandXCord extends Command
         sender.sendMessage(ChatColor.YELLOW + "/xcord testcompression <seconds> [minSize]");
         sender.sendMessage(ChatColor.YELLOW + "/xcord testmemory");
         sender.sendMessage(ChatColor.YELLOW + "/xcord timedelayedevents");
+        sender.sendMessage(ChatColor.YELLOW + "/xcord security status|reload");
         sender.sendMessage(ChatColor.YELLOW + "/xvpn whitelist|unwhitelist|list|clearcache");
     }
 }

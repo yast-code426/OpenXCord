@@ -20,7 +20,7 @@ The old XCord release was built against protocol 766 / 1.20.5-era proxy internal
 This 26.4 OpenXCord build therefore:
 
 - uses a maintained upstream proxy protocol baseline for the 26.4 network stack;
-- compiles a clean-room XCord-compatibility layer for API events, whitelist/blacklist state, proxy/VPN whitelist state, and the legacy command names;
+- compiles a clean-room XCord-compatibility layer for API events, whitelist/blacklist state, proxy/VPN whitelist state, proxy-side security checks, and the legacy command names;
 - keeps the old XCord decompiled source and historical ASM notes under `source/` for provenance and review;
 - clearly marks legacy detection/native modules that were not portable as unsupported, rather than shipping broken or hidden behavior.
 
@@ -44,6 +44,8 @@ Legacy XCord command surface preserved by the compatibility layer:
 - `/xcord testmemory` — print JVM heap and GC information.
 - `/xcord timedelayedevents` — report that the legacy delayed-event profiler is not ported.
 - `/xcord antibot <on|off>` — toggle the compatibility-layer anti-bot status and fire the toggle event.
+- `/xcord security status` — print current security thresholds, tracked IPs, blocked IPs, and reload time.
+- `/xcord security reload` — reload `openxcord-security.properties` without restarting the proxy.
 - `/xvpn whitelist <player|ip>` — whitelist a player or IP for proxy/VPN exemptions.
 - `/xvpn unwhitelist <player|ip>` — remove an exemption.
 - `/xvpn list` — list exempted players and IPs.
@@ -61,12 +63,30 @@ Legacy XCord command surface preserved by the compatibility layer:
 | Reload/anti-bot/whitelist events | Included against the maintained proxy event API |
 | Player/IP whitelist and blacklist state | In-memory compatibility managers included |
 | Anti-proxy/VPN whitelist state | Clean-room string-set replacement included |
-| Anti-bot connection heuristics | Compatibility status/event only; legacy heuristic backend not ported |
-| GeoIP/ASN VPN detection | Not ported; old detection backend was obfuscated and protocol/network-specific |
+| Anti-bot connection heuristics | Proxy-side login rate limiting and temporary IP block included; legacy obfuscated heuristic backend not ported |
+| Anti-VPN / proxy blocking | Explicit IP and IPv4 CIDR blocklist plus exemption whitelist included; no bundled GeoIP/ASN database |
+| Account blacklist, alt, and multi-open | Local name/UUID blacklist, optional offline-mode rejection, and max accounts-per-IP limit included; payment history and account age are not verified |
+| Chat/command flood and proxy abuse | Proxy-side message/command flood cancellation included; movement, combat, reach, and speed cheats require a backend anticheat |
 | Native XCord compression/cipher `.so` files | Not bundled; runtime uses the maintained upstream native/JDK code path |
 | Delayed-event profiler | Command retained as an explicit unsupported stub |
 | Discord webhook backend | Not ported in this clean-room build |
 | Old decompiled anti-exploit and proxy fork internals | Retained in `source/` as reference; not compiled into this jar |
+
+## Security configuration
+
+On first start OpenXCord writes `openxcord-security.properties` in the proxy working directory. A documented sample is included at `config/openxcord-security.properties`.
+
+Key settings:
+
+- `security.anti-bot.max-joins-per-ip`, `security.anti-bot.window-seconds`, `security.anti-bot.block-minutes` — bot login rate limit and temporary IP block.
+- `security.anti-vpn.block-cidrs` — comma-separated IPs or IPv4 CIDR ranges to block.
+- `security.account-blacklist.names`, `security.account-blacklist.uuids` — local blocked player names and UUIDs.
+- `security.account-blacklist.max-accounts-per-ip` — limit currently connected accounts from one IP.
+- `security.account-blacklist.reject-offline-connections` — optional strict offline-mode rejection; disabled by default.
+- `security.allowlist` — exempt IPs, names, or UUIDs from security checks.
+- `security.flood.max-messages`, `security.flood.window-seconds` — proxy-side chat/command flood threshold.
+
+This layer protects proxy login, spam, IP multi-open, local blacklists, and configured proxy CIDRs. It does not perform GeoIP/ASN classification, payment/account-age validation, or backend movement/combat anticheat.
 
 ## Install
 
@@ -96,14 +116,15 @@ Release build used:
   mvn -B -DskipTests -Dcheckstyle.skip=true package
   ```
 
-Smoke verification: the jar extracts bundled modules, initializes the OpenXCord proxy, loads upstream modules, and reaches listener startup under JDK 17. Upstream unit tests were not run during this release packaging.
+Smoke verification: the jar extracts bundled modules, registers the security listener, writes the default security configuration, loads upstream modules, and reaches listener startup under JDK 17. Upstream unit tests were not run during this release packaging.
 
 ## Release contents
 
 | File | Description |
 |---|---|
 | `server/OpenXCord.jar` | Compiled 26.4 / protocol 778 proxy jar with the XCord-compatibility layer |
-| `xcord-compat/` | Clean-room compatibility API, events, managers, and command sources |
+| `xcord-compat/` | Clean-room compatibility API, events, managers, security layer, and command sources |
+| `config/openxcord-security.properties` | Documented sample security configuration |
 | `source/` | Legacy XCord decompiled source, old jar resources, and historical ASM patch reference |
 | `upstream/bungeecord-commit.txt` | Upstream baseline, protocol version, and build notes |
 | `upstream/BungeeCord-LICENSE.txt` | Upstream proxy license |

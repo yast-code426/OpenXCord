@@ -69,6 +69,7 @@ import me.minebuilders.xcordapi.command.CommandTestMemory;
 import me.minebuilders.xcordapi.command.CommandTimedDelayedEvents;
 import me.minebuilders.xcordapi.command.CommandXCord;
 import me.minebuilders.xcordapi.command.CommandXVpn;
+import me.minebuilders.xcordapi.security.XCordSecurityListener;
 import net.md_5.bungee.command.ConsoleCommandCompleter;
 import net.md_5.bungee.command.ConsoleCommandSender;
 import net.md_5.bungee.conf.Configuration;
@@ -237,6 +238,7 @@ public class BungeeCord extends ProxyServer
         getPluginManager().registerCommand( null, new CommandXVpn() );
         getPluginManager().registerCommand( null, new CommandTestMemory() );
         getPluginManager().registerCommand( null, new CommandTimedDelayedEvents() );
+        getPluginManager().registerListener( null, new XCordSecurityListener() );
 
         if ( !Boolean.getBoolean( "net.md_5.bungee.native.disable" ) )
         {

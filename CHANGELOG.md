@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0-openxcord-26.4 — 2026-12-11
+
+### Added
+- Proxy-side security manager and listener: login rate limiting, temporary IP block, explicit IP/IPv4 CIDR proxy/VPN blocklist, local name/UUID blacklist, optional offline-mode rejection, max accounts-per-IP limit, allowlist exemptions, and chat/command flood cancellation.
+- `/xcord security status` and `/xcord security reload`; `/xcord reload` also reloads the security configuration.
+- Documented sample `config/openxcord-security.properties`.
+- Security sources under `xcord-compat/src/main/java/me/minebuilders/xcordapi/security/`.
+
+### Verified
+- Rebuilt with JDK 17.0.21.1 and Maven 3.9.9 using `mvn -B -DskipTests -Dcheckstyle.skip=true package`.
+- Smoke test under JDK 17: security listener registers, default `openxcord-security.properties` is generated, proxy loads modules and reaches listener startup without severe errors.
+
+### Security boundaries
+- This release does not bundle GeoIP/ASN VPN classification, payment/account-age/black-card validation, or backend movement/combat anticheat. Proxy-side flood, IP multi-open, local blacklist, and configured CIDR checks are the enforced surface.
+
 ## 1.1.0-openxcord-26.4 — 2026-12-10
 
 ### Added
